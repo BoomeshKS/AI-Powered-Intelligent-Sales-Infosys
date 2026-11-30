@@ -246,3 +246,101 @@ class CompanyAnalysis(Base):
         DateTime,
         default=datetime.utcnow
     )
+
+
+class CRMConnection(Base):
+    
+    __tablename__ = "crm_connections"
+
+    id: Mapped[int] = mapped_column(
+        Integer,
+        primary_key=True,
+        index=True
+    )
+
+    provider: Mapped[str] = mapped_column(
+        String(100),
+        index=True
+    )
+
+    encrypted_access_token: Mapped[str] = mapped_column(
+        Text
+    )
+
+    is_connected: Mapped[bool] = mapped_column(
+        default=True
+    )
+
+    connected_at: Mapped[datetime] = mapped_column(
+        DateTime,
+        default=datetime.utcnow
+    )
+
+    last_synced_at: Mapped[datetime] = mapped_column(
+        DateTime, nullable=True
+    )
+
+class CRMSyncLog(Base):
+
+    __tablename__ = "crm_sync_logs"
+
+    id: Mapped[int] = mapped_column(
+        Integer,
+        primary_key=True,
+        index=True
+    )
+
+    provider: Mapped[str] = mapped_column(
+        String(100)
+    )
+
+    total_contacts: Mapped[int] = mapped_column(
+        Integer, default=0
+    )
+
+    created_contacts: Mapped[int] = mapped_column(
+        Integer, default=0
+    )
+
+    updated_contacts: Mapped[int] = mapped_column(
+        Integer, default=0
+    )
+
+
+    status: Mapped[str] = mapped_column(
+        String(50), default="pending"
+    )
+
+    message: Mapped[str | None] = mapped_column(
+        Text, nullable=True
+    )
+
+    synced_at: Mapped[datetime] = mapped_column(
+        DateTime,
+        default=datetime.utcnow
+    )
+
+
+class Conversation(Base):
+    
+    __tablename__ = "conversations"
+
+    id: Mapped[int] = mapped_column(
+        Integer,
+        primary_key=True,
+        index=True
+    )
+
+    lead_id: Mapped[int] = mapped_column(
+        Integer,
+        index=True
+    )
+
+    message: Mapped[str] = mapped_column(Text)
+
+    sender: Mapped[str] = mapped_column(String(50))
+
+    sent_at: Mapped[datetime] = mapped_column(
+        DateTime,
+        default=datetime.utcnow
+    )
