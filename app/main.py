@@ -11,7 +11,8 @@ from .routers import (
     leads,
     analysis,
     outreach,
-    scoring
+    scoring,
+    revenue
 )
 
 
@@ -45,7 +46,7 @@ app.include_router(analysis.router)
 # MILESTONE 2
 app.include_router(outreach.router)
 app.include_router(scoring.router)
-
+app.include_router(revenue.router)
 
 @app.get("/")
 def home():

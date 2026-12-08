@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, date
 
 from sqlalchemy import (
     String,
@@ -6,7 +6,9 @@ from sqlalchemy import (
     DateTime,
     Text,
     ForeignKey,
-    Float
+    Float,
+    Date,
+    Numeric
 )
 
 from sqlalchemy.orm import Mapped, mapped_column
@@ -341,6 +343,34 @@ class Conversation(Base):
     sender: Mapped[str] = mapped_column(String(50))
 
     sent_at: Mapped[datetime] = mapped_column(
+        DateTime,
+        default=datetime.utcnow
+    )
+
+
+class SalesRecord(Base):
+
+    __tablename__ = "sales_records"
+
+    id: Mapped[int] = mapped_column(
+        Integer,
+        primary_key=True,
+        index=True
+    )
+
+    sale_date: Mapped[date] = mapped_column(
+        Date, nullable=False, index=True
+    )
+
+    amount: Mapped[float] = mapped_column(
+        Numeric(12, 2), nullable=False
+    )
+
+    description: Mapped[str | None] = mapped_column(
+        Text, nullable=True
+    )
+    
+    created_at: Mapped[datetime] = mapped_column(
         DateTime,
         default=datetime.utcnow
     )

@@ -1,5 +1,6 @@
-from datetime import datetime
+from datetime import date, datetime
 
+from decimal import Decimal
 from typing import Optional
 
 from pydantic import (
@@ -207,3 +208,38 @@ class AnalysisOut(BaseModel):
     recommended_action: str
 
     generated_at: datetime
+
+
+
+class SalesRecordCreate(BaseModel):
+
+    sale_date: date
+
+    amount: Decimal = Field(gt=0)
+
+    description: Optional[str] = None
+
+
+
+class SalesRecordResponse(BaseModel):
+    id:int
+    sales_date: date
+    amount: Decimal
+    description: Optional[str] = None
+    created_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)
+
+class MonthlyRevenue(BaseModel):
+
+    month: str
+    revenue: float
+
+
+class RevenueForecastingResponse(BaseModel):
+
+    historical_date: list[MonthlyRevenue]
+    forecast_date: list[MonthlyRevenue]
+    total_predicted_revenue: float
+    forecast_months: int
+    model_name: str
