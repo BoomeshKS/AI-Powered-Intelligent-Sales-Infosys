@@ -22,7 +22,7 @@ router = APIRouter(
 )
 
 @router.post(
-    "/revenue",
+    "/records",
     response_model=schemas.SalesRecordResponse
 )
 def create_sales_record(
@@ -33,6 +33,7 @@ def create_sales_record(
     sales_record = models.SalesRecord(
         sale_date=data.sale_date,
         amount=data.amount,
+        salesperson_name=data.salesperson_name.strip(),
         description=data.description
     )
 

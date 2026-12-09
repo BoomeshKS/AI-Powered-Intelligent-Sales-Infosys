@@ -366,6 +366,10 @@ class SalesRecord(Base):
         Numeric(12, 2), nullable=False
     )
 
+    salesperson_name: Mapped[str | None] = mapped_column(
+        String(150), nullable=True, index=True
+    )
+
     description: Mapped[str | None] = mapped_column(
         Text, nullable=True
     )

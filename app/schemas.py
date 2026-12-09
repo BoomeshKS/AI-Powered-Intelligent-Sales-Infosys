@@ -216,6 +216,7 @@ class SalesRecordCreate(BaseModel):
     sale_date: date
 
     amount: Decimal = Field(gt=0)
+    salesperson_name: str = Field(min_length=1, max_length=150)
 
     description: Optional[str] = None
 
@@ -223,11 +224,11 @@ class SalesRecordCreate(BaseModel):
 
 class SalesRecordResponse(BaseModel):
     id:int
-    sales_date: date
+    sales_date: date = Field(validation_alias="sale_date")
     amount: Decimal
     description: Optional[str] = None
     created_at: datetime
-
+    salesperson_name: str = None
     model_config = ConfigDict(from_attributes=True)
 
 class MonthlyRevenue(BaseModel):
@@ -235,11 +236,23 @@ class MonthlyRevenue(BaseModel):
     month: str
     revenue: float
 
+class SalespersonPerformance(BaseModel):
+    rank: int
+    salesperson_name: str
+    total_revenue: float
+    total_sales: int
+    average_sale_value: float
 
+class SalesPerformanceResponse(BaseModel):
+    total_revenue: float
+    total_sales: int
+    total_salespeople: int
+    top_performer: str | None
+    rankings: list[SalespersonPerformance]
 class RevenueForecastingResponse(BaseModel):
 
-    historical_date: list[MonthlyRevenue]
-    forecast_date: list[MonthlyRevenue]
+    historical_data: list[MonthlyRevenue]
+    forecast_data: list[MonthlyRevenue]
     total_predicted_revenue: float
     forecast_months: int
-    model_name: str
+    model: str
